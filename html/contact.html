@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+</head>
+<body>
+    <div class="herocontainer">
+        <h1 class="herotitle">
+            Contace Me
+        </h1>
+        <h2 class="herosubtitle">
+            Collaborate - Cooperate - Communicate
+        </h2>
+        <img class="heroimage" src="https://picsum.photos/2000/600">
+    </div>
+    <nav class="navbar">
+        <div class="navcontainter">
+            <a href="../index.html" class="logo-holder">
+                <img class="logo" src="../images/knuf-logo.svg" alt="Knuf Creative">
+            </a>
+            <ul class="navmenu">
+                <li class="navdropdown">
+                    <a href="graphics.html" class="navlink-dropbtn">
+                        Graphics ▾
+                    </a>
+                    <ul class="navdropdowncontent">
+                        <li>
+                            <a href="graphics.html#thumbnails">
+                                Thumbnails
+                            </a>
+                        </li>
+                        <li>
+                            <a href="graphics.html#logos">
+                                Logos
+                            </a>
+                        </li>
+                        <li>
+                            <a href="graphics.html#banners">
+                                Banners
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="navdropdown">
+                    <a href="writing.html" class="navlink-dropbtn">
+                        Writing ▾
+                    </a>
+                    <ul class="navdropdowncontent">
+                        <li>
+                            <a href="writing.html#articles">
+                                Articles
+                            </a>
+                        </li>
+                        <li>
+                            <a href="writing.html#blog-posts">
+                                Blog Posts
+                            </a>
+                        </li>
+                        <li>
+                            <a href="writing.html#scripts">
+                                Scripts
+                            </a>
+                        </li>
+                        <li>
+                            <a href="writing.html#short-stories">
+                                Short Stories
+                            </a>
+                        </li>
+                        <li>
+                            <a href="writing.html#settings">
+                                TTRPG Settings
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="navdropdown">
+                    <a href="underconstruction.html" class="navlink-dropbtn">
+                        Codework ▾
+                    </a>
+                    <ul class="navdropdowncontent">
+                        <li>
+                            <a href="underconstruction.html">
+                                Java Script
+                            </a>
+                        </li>
+                        <li>
+                            <a href="underconstruction.html">
+                                C#
+                            </a>
+                        </li>
+                        <li>
+                            <a href="underconstruction.html">
+                                Python
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="navdropdown">
+                    <a href="aboutme.html" class="navlink-dropbtn">
+                        About
+                    </a>
+                    <ul class="navdropdowncontent">
+                        <li>
+                            <a href="aboutme.html">
+                                Bio
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html">
+                                Contact
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <form class="contactform" id="commission-form">
+        <input type="hidden" name="access_key" value="c878f598-d53e-4e73-8fc5-55c65c05d98a">
+        <input type="hidden" name="subject" value="New Commission Inquiry from Website">
+        <div class="conforminputholder">
+            <label class="conformlabel" for="conname">Name *</label>
+            <input class="conforminput" type="text" id="conname" name="name" required>
+        </div>
+        <div class="conforminputholder">
+            <label class="conformlabel" for="conemail">Email *</label>
+            <input class="conforminput" type="email" id="conemail" name="email" required>
+        </div>
+        <div class="conformlistholder">
+            <label class="conformlabel" for="contype">Commission Type *</label>
+            <select class="conformlist" id="contype" name="commission_type" required>
+                <option value="" disabled selected>Select an option...</option>
+                <option value="Character / Portrait">Character / Portrait</option>
+                <option value="Full Illustration">Full Illustration</option>
+                <option value="Commercial / Branding">Commercial / Branding</option>
+                <option value="Other / General Inquiry">Other / General Inquiry</option>
+            </select>
+        </div>
+        <div class="conforminputholder">
+            <label class="conformlabel" for="condetails">Commission Description *</label>
+            <textarea class="conforminput" id="condetails" name="commission_description" rows="1" required></textarea>
+        </div>
+        <div class="conformlistholder">
+            <label class="conformlabel" for="conbudget">Estimated Budget</label>
+            <select class="conformlist" id="conbudget" name="budget">
+                <option value="Under $50">Under $50</option>
+                <option value="$50-$100">$50-$100</option>
+                <option value="$100-$200">$100-$200</option>
+                <option value="$200+">$200+</option>
+                <option value="Not sure yet">Not sure yet</option>
+            </select>
+        </div>
+        <div class="conforminputholder">
+            <label class="conformlabel" for="condeadline">Target Deadline</label>
+            <input class="conforminput" type="date" id="condeadline" name="deadline">
+        </div>
+        <div class="conforminputholder">
+            <label class="conformlabel" for="conother">Other Relevant Info</label>
+            <textarea class="conformother" id="conother" name="other_info" rows="5"></textarea>
+        </div>
+        <button class="conformsubmitbutt" type="submit" id="submit-btn">Send Inquiry</button>
+        <p id="form-status" style="margin-top: 10px;"></p>
+    </form>
+    <script>
+        const form = document.getElementById('commission-form');
+        const statusText = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Stops the page from reloading
+
+            // Disable button to prevent double-submissions
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+            statusText.textContent = "";
+
+            // Collect all form inputs automatically
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+            .then(async (response) => {
+                let result = await response.json();
+                if (response.status === 200) {
+                    statusText.textContent = "Thanks! Your commission inquiry has been sent.";
+                    form.reset();
+                } else {
+                    statusText.textContent = result.message || "Something went wrong. Please try again.";
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                statusText.textContent = "Network error. Please email knufcreative@gmail.com directly.";
+            })
+            .finally(() => {
+                // Re-enable the button
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Send Inquiry";
+            });
+        });
+    </script>
+</body>
+</html>

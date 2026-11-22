@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Arizonia&display=swap');
+
+/* Portfolio/styles/style.css */
+
+/*COLOR PALETTE*/
+/*Main Background: 3c91e6*/
+/*Element Color: f3eaf4*/
+/*Border & Detail: 595758*/
+/*White: fafffd*/
+/*Black: 191716*/
+
+body {
+    background-color: #3c91e6;
+    margin: 0;
+}
+
+.herocontainer {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    height: 15rem;
+}
+
+.herotitle {
+    grid-column: 1 / 1;
+    grid-row: 2 / 3;
+    color: #f3eaf4;
+    text-shadow: 0.25rem 0.25rem 0.25rem black;
+    font-size: 500%;
+    font-family: 'Arizonia';
+    text-align: center;
+    margin: 0;
+}
+
+.herosubtitle {
+    grid-column: 1 / 1;
+    grid-row: 3 / 4;
+    color: #f3eaf4;
+    text-shadow: 0.25rem 0.25rem 0.25rem black;
+    font-size: 300%;
+    font-family: 'Arizonia';
+    text-align: center;
+    margin: 0;
+}
+
+.heroimage {
+    grid-column: 1 / 1;
+    grid-row: 1 / -1;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    align-content: center;
+    object-fit: cover;
+}
+
+.navbar {
+    background-color: #f3eaf4;
+    border-bottom: 0.5rem solid #595758;
+}
+
+.navcontainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: space-between;
+    align-items: center;
+}
