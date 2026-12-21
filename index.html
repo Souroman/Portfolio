@@ -7,46 +7,67 @@
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <script>
-  fetch("html/navbar.html")
+    fetch("html/navbar.html")
     .then(response => response.text())
     .then(data => {
-      document.getElementById("navbar-placeholder").innerHTML = data;
+        const nav = document.getElementById("navbar-placeholder");
+        nav.innerHTML = data;
+
+        nav.querySelectorAll("[href], [src]").forEach(el => {
+            ["href", "src"].forEach(attr => {
+                const val = el.getAttribute(attr);
+                if (!val) return;
+                if (val.startsWith("../")) {
+                    el.setAttribute(attr, val.slice(3));
+                }
+                else if (
+                    !val.startsWith("http") &&
+                    !val.startsWith("/") &&
+                    !val.startsWith("#") &&
+                    !val.startsWith("mailto:") &&
+                    !val.startsWith("tel:")
+                ) {
+                    el.setAttribute(attr, "html/" + val);
+                }
+            });
+        });
     });
+
 </script>
 <body>
     <img class="heroimage" src="images/portfolio-hero-banner-fin.png">
     <div id="navbar-placeholder">
 
     </div>
-    <div class="recent-works">
-        <h2 class="rwheader">
-            Recent Works
+    <div class="best-works">
+        <h2 class="bwheader">
+            Best Works
         </h2>
-        <div class="rw1">
-            <img class="rwimage" src="https://picsum.photos/200/300">
-            <h2 class="rwlabel">
-                TBD
+        <div class="bw1">
+            <img class="bwimage" src="images/Wandering Knight Thumbnail.png">
+            <h2 class="bwlabel">
+                Thumbnail
             </h2>
-            <p class="rwdesc">
-                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quidem praesentium qui minus eu eu in assumenda similique dignissimos culpa id. Id eos reprehenderit laborum repellendus esse officia.
+            <p class="bwdesc">
+                Concept thumbnail art for a fantasy ASMR video. Uses character-forward composition, moody depth-of-field, and high-contrast typography designed to stay legible and drive clicks even at small mobile sizes.
             </p>
         </div>
-        <div class="rw2">
-            <img class="rwimage" src="https://picsum.photos/200/300">
-            <h2 class="rwlabel">
-                Unkown
+        <div class="bw2">
+            <img class="bwimage" src="images/Alma House Crest Logo.png">
+            <h2 class="bwlabel">
+                Logo
             </h2>
-            <p class="rwdesc">
-                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quidem praesentium qui minus eu eu in assumenda similique dignissimos culpa id. Id eos reprehenderit laborum repellendus esse officia.
+            <p class="bwdesc">
+                A symmetrical emblem designed for a fictional academy house in Academia Obscura. Built with bold contrast and clean vector geometry to stay recognizable at any scale, from badges to digital avatars.
             </p>
         </div>
-        <div class="rw3">
-            <img class="rwimage" src="https://picsum.photos/200/300">
-            <h2 class="rwlabel">
-                Third Thing Here
+        <div class="bw3">
+            <img class="bwimage" src="images/Hoco Gala Flyer.png">
+            <h2 class="bwlabel">
+                Flyer
             </h2>
-            <p class="rwdesc">
-                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quidem praesentium qui minus eu eu in assumenda similique dignissimos culpa id. Id eos reprehenderit laborum repellendus esse officia.
+            <p class="bwdesc">
+                An Art Deco–inspired promotional flyer created for an interactive RPG community event. Combines custom vintage framing, strong typographic hierarchy, and a cohesive warm palette to set an inviting, theatrical tone.
             </p>
         </div>
         <div class="minibio">
@@ -55,8 +76,11 @@
             </h2>
             <img class="mbimg" src="https://picsum.photos/300/500">
             <p class="mbdesc">
-                Lorem ipsum dolor sit amet consectetur adipiscing elit. Sunt nulla quidem irure omnis consequat eligendi ducimus. Vero quas dolore sint est assumenda. Nam et in imperdiet tempor ut dolor maxime laborum culpa. Quidem facere officia praesentium minim excepturi. Laboris dolores at nihil similique nam eos.
+                I’m Kyton Nuffer, the designer and illustrator behind Knuf Creative. Because of my background in both artistic and engineering fields, I look at every project through two lenses: how it looks and how it works. That mix helps me build clean logos, high-impact thumbnails, and cohesive promotional graphics that can actually serve their audience, not just look nice in a portfolio. Whether you need a sharp brand mark, an event flyer, or visuals for a channel or game project, I’d love to help bring it to life.
             </p>
+            <a class="mbcontactlink" href="html/contact.html">
+                Let's Work Together.
+            </a>
         </div>
     </div>
 </body>

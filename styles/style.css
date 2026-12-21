@@ -140,7 +140,7 @@ body {
 }
 
 /* ================= HOME PAGE (index.html) ================= */
-.recent-works {
+.best-works {
     max-width: 75%;
     margin: 0 auto 3rem;
     padding: 0 1.5rem;
@@ -149,7 +149,7 @@ body {
     gap: 2rem;
 }
 
-.rwheader {
+.bwheader {
     grid-column: 1 / -1;
     text-align: center;
     font-family: var(--title-font);
@@ -159,7 +159,7 @@ body {
     padding-bottom: 0.5rem;
 }
 
-.rw1, .rw2, .rw3 {
+.bw1, .bw2, .bw3 {
     background-color: var(--white);
     border: 0.125rem solid var(--secondary);
     border-radius: 0.5rem;
@@ -171,21 +171,21 @@ body {
     box-shadow: 0 0.25rem 0.5rem rgba(14, 20, 40, 0.08);
 }
 
-.rwimage {
+.bwimage {
     width: 100%;
     height: 15rem;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 0.5rem;
     margin-bottom: 1rem;
 }
 
-.rwlabel {
+.bwlabel {
     font-size: 1.85rem;
     margin-bottom: 0.5rem;
     font-family: var(--heading-font);
 }
 
-.rwdesc {
+.bwdesc {
     margin: 0;
     font-size: 1.05rem;
 }
@@ -200,14 +200,14 @@ body {
     padding: 2rem;
     display: grid;
     grid-template-columns: 18rem 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     gap: 1rem 2rem;
     align-items: center;
 }
 
 .mbimg {
     grid-column: 1 / 2;
-    grid-row: 1 / 3;
+    grid-row: 1 / 4;
     width: 100%;
     height: 20rem;
     object-fit: cover;
@@ -226,6 +226,19 @@ body {
     font-size: 1.15rem;
     margin: 0;
     align-self: start;
+}
+
+.mbcontactlink {
+    grid-column: 2 / 3;
+    font-size: 1.15rem;
+    margin: 0;
+    align-self: center;
+    text-decoration: underline;
+    color: var(--black);
+}
+
+.mbcontactlink:hover {
+    color: var(--accent-1);
 }
 
 /* ================= GRAPHICS PAGE (graphics.html) ================= */
