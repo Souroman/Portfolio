@@ -6,110 +6,18 @@
     <title>Contact Me</title>
     <link rel="stylesheet" href="../styles/style.css">
 </head>
+<script>
+  fetch("navbar.html")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("navbar-placeholder").innerHTML = data;
+    });
+</script>
 <body>
     <img class="heroimage" src="../images/portfolio-hero-banner-fin.png">
-    <nav class="navbar">
-        <div class="navcontainer">
-            <a href="../index.html" class="logo-holder">
-                <img class="logo" src="../images/knuf-logo.svg" alt="Knuf Creative">
-            </a>
-            <ul class="navmenu">
-                <li class="navdropdown">
-                    <a href="graphics.html" class="navlink-dropbtn">
-                        Graphic
-                    </a>
-                    <ul class="navdropdowncontent">
-                        <li>
-                            <a href="graphics.html#thumbnails">
-                                Thumbnails
-                            </a>
-                        </li>
-                        <li>
-                            <a href="graphics.html#logos">
-                                Logos
-                            </a>
-                        </li>
-                        <li>
-                            <a href="graphics.html#banners">
-                                Banners
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="navdropdown">
-                    <a href="writing.html" class="navlink-dropbtn">
-                        Writing
-                    </a>
-                    <ul class="navdropdowncontent">
-                        <li>
-                            <a href="writing.html#articles">
-                                Articles
-                            </a>
-                        </li>
-                        <li>
-                            <a href="writing.html#blog-posts">
-                                Blog Posts
-                            </a>
-                        </li>
-                        <li>
-                            <a href="writing.html#scripts">
-                                Scripts
-                            </a>
-                        </li>
-                        <li>
-                            <a href="writing.html#short-stories">
-                                Short Stories
-                            </a>
-                        </li>
-                        <li>
-                            <a href="writing.html#settings">
-                                TTRPG Settings
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="navdropdown">
-                    <a href="underconstruction.html" class="navlink-dropbtn">
-                        Codework
-                    </a>
-                    <ul class="navdropdowncontent">
-                        <li>
-                            <a href="underconstruction.html">
-                                Java Script
-                            </a>
-                        </li>
-                        <li>
-                            <a href="underconstruction.html">
-                                C#
-                            </a>
-                        </li>
-                        <li>
-                            <a href="underconstruction.html">
-                                Python
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="navdropdown">
-                    <a href="aboutme.html" class="navlink-dropbtn">
-                        About
-                    </a>
-                    <ul class="navdropdowncontent">
-                        <li>
-                            <a href="aboutme.html">
-                                Bio
-                            </a>
-                        </li>
-                        <li>
-                            <a href="contact.html">
-                                Contact
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-    </nav>
+    <div id="navbar-placeholder">
+
+    </div>
     <form class="contactform" id="commission-form">
         <input type="hidden" name="access_key" value="c878f598-d53e-4e73-8fc5-55c65c05d98a">
         <input type="hidden" name="subject" value="New Commission Inquiry from Website">

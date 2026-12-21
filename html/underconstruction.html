@@ -6,7 +6,18 @@
     <title>Under Construction</title>
     <link rel="stylesheet" href="../styles/style.css">
 </head>
+<script>
+  fetch("navbar.html")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("navbar-placeholder").innerHTML = data;
+    });
+</script>
 <body class="underconstruction-body">
+    <img class="heroimage" src="../images/portfolio-hero-banner-fin.png">
+    <div id="navbar-placeholder">
+
+    </div>
     <h1>
         This page is currently under construction, and will be added soon. Thank you for your patience.
     </h1>
