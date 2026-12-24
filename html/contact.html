@@ -14,101 +14,308 @@
     });
 </script>
 <body>
-    <img class="heroimage" src="../images/portfolio-hero-banner-fin.png">
-    <div id="navbar-placeholder">
-
+  <img class="heroimage" src="../images/portfolio-hero-banner-fin.png">
+  <div id="navbar-placeholder">
+  </div>
+  <div class="contactdescholder">
+    <h1 class="contacttitle">
+      Contact Me
+    </h1>
+    <p class="contactdesc">
+      Below, you can browse my standard packages, though I'm always open to custom requests. For commissions, questions, or anything else, send me an email with a quick overview of your project and timeline. I typically reply within 1-2 business days.
+    </p>
+    <a class="contactemail" href="mailto:knufcreative@gmail.com">
+      knufcreative@gmail.com
+    </a>
+    <p class="contactsignoff">
+      I look forward to working with you.
+    </p>
+    <img class="contactsignature" src="../images/knuf-signature.png" alt="Knuf signature">
+  </div>
+  <div class="packagecardholder">
+    <div class="packagecard">
+      <h2 class="packagetitle">
+        Social Media Thumbnail
+      </h2>
+      <div class="packageimgholder">
+        <img class="packageimage" src="../images/Old-Fashioned Barber Thumbnail.png">
+      </div>
+      <div class="packagetextholder">
+        <p class="packagedesc">
+          Scroll-stopping 16:9 thumbnail built for mobile legibility.
+          <span class="packagehovhint">Hover to learn more. ▾</span>
+        </p>
+        <ul class="packagelist">
+          <li>
+            1 custom thumbnail
+          </li>
+          <li>
+            Character compositing & lighting
+          </li>
+          <li>
+            2 rounds of revisions
+          </li>
+          <li>
+            Upload-ready PNG/JPG (1280x720)
+          </li>
+          <li>
+            Turnaround: 2-3 business days
+          </li>
+          <li>
+            Price: $35
+          </li>
+        </ul>
+      </div>
     </div>
-    <form class="contactform" id="commission-form">
-        <input type="hidden" name="access_key" value="c878f598-d53e-4e73-8fc5-55c65c05d98a">
-        <input type="hidden" name="subject" value="New Commission Inquiry from Website">
-        <div class="conforminputholder">
-            <label class="conformlabel" for="conname">Name *</label>
-            <input class="conforminput" type="text" id="conname" name="name" required>
-        </div>
-        <div class="conforminputholder">
-            <label class="conformlabel" for="conemail">Email *</label>
-            <input class="conforminput" type="email" id="conemail" name="email" required>
-        </div>
-        <div class="conformlistholder">
-            <label class="conformlabel" for="contype">Commission Type *</label>
-            <select class="conformlist" id="contype" name="commission_type" required>
-                <option value="" disabled selected>Select an option...</option>
-                <option value="Character / Portrait">Character / Portrait</option>
-                <option value="Full Illustration">Full Illustration</option>
-                <option value="Commercial / Branding">Commercial / Branding</option>
-                <option value="Other / General Inquiry">Other / General Inquiry</option>
-            </select>
-        </div>
-        <div class="conforminputholder">
-            <label class="conformlabel" for="condetails">Commission Description *</label>
-            <textarea class="conforminput" id="condetails" name="commission_description" rows="1" required></textarea>
-        </div>
-        <div class="conformlistholder">
-            <label class="conformlabel" for="conbudget">Estimated Budget</label>
-            <select class="conformlist" id="conbudget" name="budget">
-                <option value="Under $50">Under $50</option>
-                <option value="$50-$100">$50-$100</option>
-                <option value="$100-$200">$100-$200</option>
-                <option value="$200+">$200+</option>
-                <option value="Not sure yet">Not sure yet</option>
-            </select>
-        </div>
-        <div class="conforminputholder">
-            <label class="conformlabel" for="condeadline">Target Deadline</label>
-            <input class="conforminput" type="date" id="condeadline" name="deadline">
-        </div>
-        <div class="conforminputholder">
-            <label class="conformlabel" for="conother">Other Relevant Info</label>
-            <textarea class="conformother" id="conother" name="other_info" rows="5"></textarea>
-        </div>
-        <button class="conformsubmitbutt" type="submit" id="submit-btn">Send Inquiry</button>
-        <p id="form-status" style="margin-top: 10px;"></p>
-    </form>
-    <script>
-        const form = document.getElementById('commission-form');
-        const statusText = document.getElementById('form-status');
-        const submitBtn = document.getElementById('submit-btn');
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault(); // Stops the page from reloading
-
-            // Disable button to prevent double-submissions
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Sending...";
-            statusText.textContent = "";
-
-            // Collect all form inputs automatically
-            const formData = new FormData(form);
-            const object = Object.fromEntries(formData);
-            const json = JSON.stringify(object);
-
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: json
-            })
-            .then(async (response) => {
-                let result = await response.json();
-                if (response.status === 200) {
-                    statusText.textContent = "Thanks! Your commission inquiry has been sent.";
-                    form.reset();
-                } else {
-                    statusText.textContent = result.message || "Something went wrong. Please try again.";
-                }
-            })
-            .catch(error => {
-                console.error(error);
-                statusText.textContent = "Network error. Please email knufcreative@gmail.com directly.";
-            })
-            .finally(() => {
-                // Re-enable the button
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Send Inquiry";
-            });
-        });
-    </script>
+    <div class="packagecard">
+      <h2 class="packagetitle">
+        Thumbnail 3-Pack
+      </h2>
+      <div class="packageimgholder">
+        <img class="packageimage" src="../images/Old-Fashioned Barber Thumbnail.png">
+        <img class="packageimage" src="../images/Wandering Knight Thumbnail.png">
+        <img class="packageimage" src="../images/Cost of Lego Thumbnail.png">
+      </div>
+      <div class="packagetextholder">
+        <p class="packagedesc">
+          Three unique thumbnails bundled together.
+          <span class="packagehovhint">Hover to learn more. ▾</span>
+        </p>
+        <ul class="packagelist">
+          <li>
+            3 custom thumbnails
+          </li>
+          <li>
+            Character compositing & lighting
+          </li>
+          <li>
+            3 rounds of revisions per thumbnail
+          </li>
+          <li>
+            Upload-ready PNG/JPGs (1280x720)
+          </li>
+          <li>
+            Turnaround: 3-5 business days
+          </li>
+          <li>
+            Price: $90
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="packagecard">
+      <h2 class="packagetitle">
+        Publicity Poster
+      </h2>
+      <div class="packageimgholder">
+        <img class="packageimage" src="../images/Hoco Gala Flyer.png" alt="Event poster example">
+      </div>
+      <div class="packagetextholder" tabindex="0">
+        <p class="packagedesc">
+          Print and web-ready flyers built to showcase key event details.
+          <span class="packagehovhint">Hover to learn more. ▾</span>
+        </p>
+        <ul class="packagelist">
+          <li>
+            1 custom poster or flyer layout
+          </li>
+          <li>
+            Custom framing & typography
+          </li>
+          <li>
+            Optional QR code & schedule layout
+          </li>
+          <li>
+            2 rounds of revisions
+          </li>
+          <li>
+            Print PDF + web PNG/JPG exports
+          </li>
+          <li>
+            Turnaround: 4-6 business days
+          </li>
+          <li>
+            Price: $75-$120
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="packagecard">
+      <h2 class="packagetitle">
+        Essential Logo
+      </h2>
+      <div class="packageimgholder">
+        <img class="packageimage" src="../images/Alma House Crest Logo.png" alt="Logo concept 1">
+        <img class="packageimage" src="../images/Winged Shield Logo.png" alt="Logo concept 2">
+      </div>
+      <div class="packagetextholder" tabindex="0">
+        <p class="packagedesc">
+          Clean monograms, emblems, or crests built to scale cleanly.
+          <span class="packagehovhint">Hover to learn more. ▾</span>
+        </p>
+        <ul class="packagelist">
+          <li>
+            2 initial vector concepts, 1 finalized mark
+          </li>
+          <li>
+            3 rounds of revisions
+          </li>
+          <li>
+            Full commercial license
+          </li>
+          <li>
+            Transparent PNG + SVG source file
+          </li>
+          <li>
+            Turnaround: 5-7 business days
+          </li>
+          <li>
+            Price: $125-$175
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="packagecard">
+      <h2 class="packagetitle">
+        Illustrated Mascot Logo
+      </h2>
+      <div class="packageimgholder">
+        <img class="packageimage" src="../images/Clockwork Badger Logo2.png" alt="Illustrated mascot logo example">
+      </div>
+      <div class="packagetextholder" tabindex="0">
+        <p class="packagedesc">
+          Detailed mascot or scenic emblem paired with custom lettering.
+          <span class="packagehovhint">Hover to learn more. ▾</span>
+        </p>
+        <ul class="packagelist">
+          <li>
+            Custom mascot or scenic centerpiece
+          </li>
+          <li>
+            3 rounds of revisions
+          </li>
+          <li>
+            Full commercial license
+          </li>
+          <li>
+            Avatar crop + print-ready PNGs
+          </li>
+          <li>
+            Turnaround: 7-10 business days
+          </li>
+          <li>
+            Price: $200-$300
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="packagecard">
+      <h2 class="packagetitle">
+        Channel Banner
+      </h2>
+      <div class="packageimgholder">
+        <img class="packageimage" src="../images/portfolio-hero-banner-fin.png" alt="Channel banner example">
+      </div>
+      <div class="packagetextholder" tabindex="0">
+        <p class="packagedesc">
+          Custom headers tailored for YouTube, Discord, or social profiles.
+          <span class="packagehovhint">Hover to learn more. ▾</span>
+        </p>
+        <ul class="packagelist">
+          <li>
+            1 custom channel or server banner
+          </li>
+          <li>
+            2 rounds of revisions
+          </li>
+          <li>
+            Matched to your brand palette & fonts
+          </li>
+          <li>
+            Safe-zone layout (desktop & mobile)
+          </li>
+          <li>
+            Upload-ready PNG/JPG export
+          </li>
+          <li>
+            Turnaround: 3-5 business days
+          </li>
+          <li>
+            Price: $50-$85
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="packagecard">
+      <h2 class="packagetitle">
+        Creator Launch Kit
+      </h2>
+      <div class="packageimgholder">
+        <img class="packageimage" src="../images/knuf-logo.svg" alt="Launch kit logo preview">
+        <img class="packageimage" src="../images/portfolio-hero-banner-fin.png" alt="Launch kit banner preview">
+        <img class="packageimage" src="../images/Wandering Knight Thumbnail.png" alt="Launch kit thumbnail preview">
+      </div>
+      <div class="packagetextholder" tabindex="0">
+        <p class="packagedesc">
+          All-in-one visual identity bundle for new channels or launches.
+          <span class="packagehovhint">Hover to learn more. ▾</span>
+        </p>
+        <ul class="packagelist">
+          <li>
+            1 Essential Logo + avatar crop
+          </li>
+          <li>
+            1 matching channel banner
+          </li>
+          <li>
+            3 custom video thumbnails
+          </li>
+          <li>
+            Unified hex color palette guide
+          </li>
+          <li>
+            Turnaround: 10-14 business days
+          </li>
+          <li>
+            Price: $250-$350
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="packagecard">
+      <h2 class="packagetitle">
+        Custom Commission
+      </h2>
+      <div class="packageimgholder">
+        <img class="packageimage" src="../images/Orchid Hotel Offer.png" alt="Custom design work example">
+      </div>
+      <div class="packagetextholder" tabindex="0">
+        <p class="packagedesc">
+          Flexible quotes for unique projects, bundles, or extra add-ons.
+          <span class="packagehovhint">Hover to learn more. ▾</span>
+        </p>
+        <ul class="packagelist">
+          <li>
+            Tailored deliverables & sizing
+          </li>
+          <li>
+            Social resize packs (+$25)
+          </li>
+          <li>
+            Extra revision rounds (+$15-$25)
+          </li>
+          <li>
+            Rush 48-hour delivery (+25%-35%)
+          </li>
+          <li>
+            Turnaround: Varies by scope
+          </li>
+          <li>
+            Price: Custom quote
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
