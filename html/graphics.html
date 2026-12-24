@@ -6,13 +6,6 @@
     <title>Graphic</title>
     <link rel="stylesheet" href="../styles/style.css">
 </head>
-<script>
-  fetch("navbar.html")
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById("navbar-placeholder").innerHTML = data;
-    });
-</script>
 <body>
     <img class="heroimage" src="../images/portfolio-hero-banner-fin.png">
     <div id="navbar-placeholder">
@@ -34,7 +27,7 @@
                 </p>
             </div>
             <div class="graservethumbholder" id="grathumb02">
-                <img class="grathumbimg"src="../images/Old-Fashioned Barber Thumbnail.png">
+                <img class="grathumbimg" src="../images/Old-Fashioned Barber Thumbnail.png">
                 <p class="grathumbdesc">
                     Concept thumbnail for a vintage barber roleplay video. Uses a sharp foreground character cutout against a warm, blurred barbershop backdrop to create depth, paired with bold vintage typography that stays legible on mobile screens.
                 </p>
@@ -52,7 +45,7 @@
         </div>
         <div class="graserveimg-holder">
             <div class="graservelogoholder" id="gralogo01">            
-                <img class="gralogoimg" id="gralogo01" src="../images/Academia Obscura Logo.png">
+                <img class="gralogoimg" src="../images/Academia Obscura Logo.png">
                 <p class="gralogodesc">
                     Primary crest for the fictional university of Academia Obscura. Pairs an open book and ornate "A" monogram in warm vintage tones to give the brand an academic, old-world feel.
                 </p>
@@ -134,8 +127,19 @@
                 <p class="grabanndesc">
                     Vintage-inspired letterhead design created as an in-universe prop for an enigmatic fictional hotel. Pairs ornate botanical corner framing with refined serif typography and a muted sage, gold, and purple palette to evoke classic hospitality with a hint of mystery.
                 </p>
-            </div>/
+            </div>
         </div>
     </div>
+    <div id="footer-placeholder">
+    </div>
+    <script>
+        fetch("navbar.html")
+            .then(r => r.text())
+            .then(data => document.getElementById("navbar-placeholder").innerHTML = data);
+
+        fetch("footer.html")
+            .then(r => r.text())
+            .then(data => document.getElementById("footer-placeholder").innerHTML = data);
+    </script>
 </body>
 </html>

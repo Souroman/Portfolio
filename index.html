@@ -6,34 +6,6 @@
     <title>Knuf Creative</title>
     <link rel="stylesheet" href="styles/style.css">
 </head>
-<script>
-    fetch("html/navbar.html")
-    .then(response => response.text())
-    .then(data => {
-        const nav = document.getElementById("navbar-placeholder");
-        nav.innerHTML = data;
-
-        nav.querySelectorAll("[href], [src]").forEach(el => {
-            ["href", "src"].forEach(attr => {
-                const val = el.getAttribute(attr);
-                if (!val) return;
-                if (val.startsWith("../")) {
-                    el.setAttribute(attr, val.slice(3));
-                }
-                else if (
-                    !val.startsWith("http") &&
-                    !val.startsWith("/") &&
-                    !val.startsWith("#") &&
-                    !val.startsWith("mailto:") &&
-                    !val.startsWith("tel:")
-                ) {
-                    el.setAttribute(attr, "html/" + val);
-                }
-            });
-        });
-    });
-
-</script>
 <body>
     <img class="heroimage" src="images/portfolio-hero-banner-fin.png">
     <div id="navbar-placeholder">
@@ -66,7 +38,7 @@
                 Flyer
             </h2>
             <p class="bwdesc">
-                An Art Deco–inspired promotional flyer created for an interactive RPG community event. Combines custom vintage framing, strong typographic hierarchy, and a cohesive warm palette to set an inviting, theatrical tone.
+                An Art Deco-inspired promotional flyer created for an interactive RPG community event. Combines custom vintage framing, strong typographic hierarchy, and a cohesive warm palette to set an inviting, theatrical tone.
             </p>
         </div>
         <div class="minibio">
@@ -75,12 +47,43 @@
             </h2>
             <img class="mbimg" src="images/knuf-logo.svg">
             <p class="mbdesc">
-                I’m Kyton Nuffer, the designer and illustrator behind Knuf Creative. Because of my background in both artistic and engineering fields, I look at every project through two lenses: how it looks and how it works. That mix helps me build clean logos, high-impact thumbnails, and cohesive promotional graphics that can actually serve their audience, not just look nice in a portfolio. Whether you need a sharp brand mark, an event flyer, or visuals for a channel or game project, I’d love to help bring it to life.
+                I'm Kyton Nuffer, the designer and illustrator behind Knuf Creative. Because of my background in both artistic and engineering fields, I look at every project through two lenses: how it looks and how it works. That mix helps me build clean logos, high-impact thumbnails, and cohesive promotional graphics that can actually serve their audience, not just look nice in a portfolio. Whether you need a sharp brand mark, an event flyer, or visuals for a channel or game project, I'd love to help bring it to life.
             </p>
             <a class="mbcontactlink" href="html/contact.html">
                 Let's Work Together.
             </a>
         </div>
     </div>
+    <div id="footer-placeholder">
+    </div>
+    <script>
+        function loadPart(id, url) {
+            fetch(url)
+            .then(response => response.text())
+            .then(data => {
+                const el = document.getElementById(id);
+                el.innerHTML = data;
+                el.querySelectorAll("[href], [src]").forEach(node => {
+                ["href", "src"].forEach(attr => {
+                    const val = node.getAttribute(attr);
+                    if (!val) return;
+                    if (val.startsWith("../")) {
+                    node.setAttribute(attr, val.slice(3));
+                    } else if (
+                    !val.startsWith("http") &&
+                    !val.startsWith("/") &&
+                    !val.startsWith("#") &&
+                    !val.startsWith("mailto:") &&
+                    !val.startsWith("tel:")
+                    ) {
+                    node.setAttribute(attr, "html/" + val);
+                    }
+                });
+                });
+            });
+        }
+        loadPart("navbar-placeholder", "html/navbar.html");
+        loadPart("footer-placeholder", "html/footer.html");
+    </script>
 </body>
 </html>

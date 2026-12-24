@@ -6,13 +6,6 @@
     <title>Writing</title>
     <link rel="stylesheet" href="../styles/style.css">
 </head>
-<script>
-  fetch("navbar.html")
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById("navbar-placeholder").innerHTML = data;
-    });
-</script>
 <body>
     <img class="heroimage" src="../images/portfolio-hero-banner-fin.png">
     <div id="navbar-placeholder">
@@ -197,5 +190,16 @@
             </div>
         </div>
     </div>
+    <div id="footer-placeholder">
+    </div>
+    <script>
+        fetch("navbar.html")
+            .then(r => r.text())
+            .then(data => document.getElementById("navbar-placeholder").innerHTML = data);
+
+        fetch("footer.html")
+            .then(r => r.text())
+            .then(data => document.getElementById("footer-placeholder").innerHTML = data);
+    </script>
 </body>
 </html>
